@@ -8,11 +8,11 @@ An entry for the [make.fun bounty "One Line: The Moon's Review of Earth"](https:
 
 ## The line
 
-> Four billion years I've dragged your oceans back and forth, and you repay me by naming your moods after my phases.
+> You look up at me and call it romance; I look down and see streetlights where your forests used to be.
 
 ## How it works
 
-`main.py` writes that single line (114 characters) to `/output/entry.txt`,
+`main.py` writes that single line (102 characters) to `/output/entry.txt`,
 after a gate self-check: UTF-8 text, 1–140 characters, one line, no
 leading or trailing whitespace. It then reads the file back and verifies
 byte-for-byte what it wrote, so two runs produce identical output.
