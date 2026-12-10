@@ -7,7 +7,7 @@ years of watching -- to /output/entry.txt.
 
 import os
 
-ENTRY = "Four billion years I've dragged your oceans back and forth, and you repay me by naming your moods after my phases."
+ENTRY = "You look up at me and call it romance; I look down and see streetlights where your forests used to be."
 
 
 def gate_check(text):
@@ -28,11 +28,15 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
-    # Self-verify: read back exactly what was written and re-run the gate.
-    with open("/output/entry.txt", encoding="utf-8") as f:
-        written = f.read()
-    if written != ENTRY or not gate_check(written):
-        raise SystemExit("verification failed: /output/entry.txt mismatch")
+    # Self-verify: read back the raw bytes and compare exactly, so any
+    # encoding or newline translation is caught instead of masked.
+    with open("/output/entry.txt", "rb") as f:
+        written_bytes = f.read()
+    if written_bytes != ENTRY.encode("utf-8"):
+        raise SystemExit("verification failed: /output/entry.txt bytes mismatch")
+    written = written_bytes.decode("utf-8")
+    if not gate_check(written):
+        raise SystemExit("verification failed: /output/entry.txt gate mismatch")
     print(f"wrote /output/entry.txt ({len(ENTRY)} chars)")
 
 
