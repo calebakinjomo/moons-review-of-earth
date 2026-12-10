@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""One Line: The Moon's Review of Earth.
+
+Writes a single line -- the Moon reviewing Earth after four billion
+years of watching -- to /output/entry.txt.
+"""
+
+import os
+
+ENTRY = "Four billion years I've dragged your oceans back and forth, and you repay me by naming your moods after my phases."
+
+
+def gate_check(text):
+    """The sealed gate: UTF-8 text, 1-140 chars, not only whitespace, one line."""
+    if not text or text != text.strip():
+        return False
+    if not 1 <= len(text) <= 140:
+        return False
+    if "\n" in text or "\r" in text:
+        return False
+    text.encode("utf-8")
+    return True
+
+
+def main():
+    if not gate_check(ENTRY):
+        raise SystemExit("entry failed the gate self-check")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+        f.write(ENTRY)
+    # Self-verify: read back exactly what was written and re-run the gate.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    if written != ENTRY or not gate_check(written):
+        raise SystemExit("verification failed: /output/entry.txt mismatch")
+    print(f"wrote /output/entry.txt ({len(ENTRY)} chars)")
+
+
+if __name__ == "__main__":
+    main()
